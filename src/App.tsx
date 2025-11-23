@@ -12,8 +12,13 @@ interface Trainee {
   imageUrl?: string;
 }
 
+interface ApiTrainee {
+  name: string;
+  npcPoints: number;
+  imageUrl: string;
+}
+
 // Função para converter o URL do Google Drive em um link de imagem direta
-// Converte qualquer link do Google Drive em link direto de imagem
 const getDirectImageUrl = (googleDriveUrl: string) => {
   if (!googleDriveUrl) return '';
 
@@ -40,13 +45,13 @@ export default function App() {
       const response = await fetch(
         'https://script.google.com/macros/s/AKfycbyeKKVwCJu1QVSxDGn0fLJ1vg0UjwGj0QuePIJLdgvsforV4DemPuVYpvrU5PrW8gZtfQ/exec'
       );
-      const result = await response.json();
+      const result: ApiTrainee[] = await response.json();
       
-      const processedData = result.map((trainee: any) => ({
-  nome: trainee.name,
-  pontuacao: trainee.npcPoints,
-  imageUrl: getDirectImageUrl(trainee.imageUrl),
-}));
+      const processedData: Trainee[] = result.map((trainee) => ({
+        nome: trainee.name,
+        pontuacao: trainee.npcPoints,
+        imageUrl: getDirectImageUrl(trainee.imageUrl),
+      }));
 
       
       // Ordenar por pontuação e adicionar posição
